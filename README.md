@@ -1,4 +1,9 @@
-<img width="315" height="527" alt="image" src="https://github.com/user-attachments/assets/554cc2ec-e350-4f31-a45b-30a13e0de282" />
+Download Zip Release -> Extract di Drive D: -> buka shortcut "Timer App", aplikasi langsung berada di pojok kiri bawah layar.
+
+<img width="1380" height="441" alt="image" src="https://github.com/user-attachments/assets/3f379cfc-61d2-483f-86a1-0cfbd2c3de83" />
+
+
+-----------------------------------------------------------------------------------
 
 Default waktu Timer 2 menit (120 detik)
   - Bisa diubah di textbox ⏳ satuan detik
