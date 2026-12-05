@@ -8,25 +8,27 @@
 </head>
 
 <body>
-	<div class="senter">
-<!-- WIDGET (cek harga nxpc dari CMC)-->
-		<div class="main-container">
-			<div class="cooldown-bar-container">
-				<div id="widget-auto-bar" class="cooldown-bar"></div>
+	<div class="kotak-utama">
+<!-- WIDGET (cek harga coin dari CMC)-->
+		<div class="kotak-sekunder">
+			<div class="kotak-widget-bar">
+				<button id="btn-pause-crypto" class="tombol-widget">Widget Auto Refresh</button>
+				<div class="kotak-proses-loading">
+					<div id="widget-auto-bar" class="proses-loading"></div>
+				</div>
 			</div>
 
-			<div class="contwidget">
-				<div id="crypto-widget-container" class="widget">Cooldown sek...!</div>
+			<div class="kotak-widget">
+				<button id="tombol-refresh-widget" class="tombol-refresh-widget">Kuchiyose No Jutsu</button>
+				<div id="crypto-widget-container" class="widget">Cooldown dulu...</div>
 			</div>
-
-			<button id="btn-refresh-crypto" class="btn-refresh-crypto">Kuchiyose No Jutsu</button>
 		</div>
 <!-- /WIDGET -->
 
 <!-- TIMER (persiapan bertani nesolet)-->
-		<div class="main-container">
+		<div class="kotak-sekunder">
 			<audio id="alarmAudio" src="alarm.mp3" loop></audio>
-			<div id="session-counter" class="session-badge">Siap tempur...?</div>
+			<div id="session-counter" class="sesi-timer">Siap tempur...?</div>
 			
 			<div class ="con-waktu">
 				<div class="input-timer">
@@ -45,29 +47,15 @@
 				</div>
 			</div>
 			
-			<div class="cont-volume" id="aturVolume">
-				<div class="controls1">
+			<div class="kotak-volume" id="aturVolume">
+				<div class="kotak-sub">
 					<span class="label-reward">🔈</span>
-					<input type="range" id="volumeSlider" min="0" max="1" step="0.10" value="0.60" class="slider-volume">
+					<input type="range" id="volumeSlider" class="slider-volume" min="0" max="1" step="0.10" value="0.60">
 					<span class="label-reward">🔊</span>
-				</div>
-
-				<div class="slider-labels">
-					<span>|</span>
-					<span>|</span>
-					<span>|</span>
-					<span>|</span>
-					<span>|</span>
-					<span>|</span>
-					<span>|</span>
-					<span>|</span>
-					<span>|</span>
-					<span>|</span>
-					<span>|</span>
 				</div>
 			</div>
 
-			<div class="controls1">
+			<div class="kotak-sub">
 				<button id="btn-toggle" class="btn-play">Sikat..!!</button>
 				<span id="volumeIndikator" class="volume-indikator">00</span>
 				<button id="btn-clear-history" class="btn-stop">Reset</button>
@@ -77,24 +65,22 @@
 				<div>Kerja Lembur Bagai Kuda : <span id="working-time" class="active-time">00:00:00</span></div>
 			</div>
 
-		</div>
-<!-- /TIMER -->
-
-<!-- REWARD CHARGE (alarm isi ulang reward field dikala nesolet tiris sampai 0)-->
-		<div class="main-container">
-			<div class="rewardcd">
-				<div class="controls">
-					<div class="cooldown-bar-container">
-						<div id="reward-charge-bar" class="cooldown-bar"></div>
-					</div>
-					<div id="reward-charge" class="label-reward"></div>
-					<button id="btn-reward" class="button-reward">🔊</button>
+	<!-- REWARD CHARGE (alarm isi ulang reward field dikala nesolet tiris sampai 0)-->
+		<div class="rewardcd">
+			<div class="kotak-reward">
+				<span class="tombol-widget">Reward Field</span>
+				<button id="btn-refresh-reward" class="tombol-refresh-reward">🔄</button>
+				<div class="kotak-proses-loading">
+					<div id="reward-charge-bar" class="proses-loading"></div>
 				</div>
-				<button id="btn-reward1" class="button-reward">🔄 Reward Cooldown 🔄</button>
+				<div id="reward-charge" class="label-reward"></div>
+				<button id="btn-mute-reward" class="tombol-refresh-reward-m">🔇</button>
 			</div>
 		</div>
-<!-- /REWARD CHARGE -->
+	<!-- /REWARD CHARGE -->
+		</div>
 	</div>
+<!-- /TIMER -->
 
 <!-- Menghubungkan file logika JavaScript -->
 <script src="timerscript.js"></script>

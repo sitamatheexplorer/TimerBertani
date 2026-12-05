@@ -7,6 +7,26 @@ body {
         margin: 0;
         background-color: #f0f3f6;
     }
+	.kotak-utama{
+		padding: 0 8px;
+		width : 100%;
+		height : 100%;
+		display : flex;
+		gap : 6px;
+		justify-content: space-between;
+		align-items: center;
+	}
+    .kotak-sekunder{
+		justify-content: center;
+		align-items: center;
+        text-align: center;
+        background: white;
+        border-radius: 4px;
+		padding: 4px 8px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        min-width: 300px;
+		overflow: hidden;
+    }
 	.input-timer{
 		display: grid;
         justify-content: center;
@@ -32,34 +52,12 @@ body {
     width: 35px;
     margin-top: 2px;
 	}
-	.senter{
-		justify-content: center;
-		align-items: center;
-	}
 	.widget{
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		height: 134px;
 	}
-    .main-container {
-        text-align: center;
-        background: white;
-        padding: 4px;
-        border-radius: 8px;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-        width: 290px;
-		margin-top: 6px;
-		margin-bottom: 6px;
-		overflow: hidden;
-    }
-	.contwidget{
-		display: flex;
-		overflow: hidden;
-		justify-content: center;
-		align-items: center;
-	}
-	.session-badge {
+	.sesi-timer {
         background-color: #e8f4fd;
         color: #007bff;
         padding: 6px 8px;
@@ -88,25 +86,26 @@ body {
         font-size: 0.95rem;
         height: 20px;
     }
-    .controls {
+    .kotak-reward {
 		display: flex;
 		width: 100%;
         align-items: center;
 		padding: 0px;
         gap: 2px;
     }
-    .controls1 {
+    .kotak-sub {
         display: flex;
         justify-content: space-between;
 		align-items: center;
-		padding: 0px 12px;
+		padding: 3px 12px;
     }
 	.rewardcd{
 		display: flex;
-		flex-direction: column;
+		position: relative;
 		width:100%;
 		justify-content: center;
 		align-items: center;
+		gap : 3px;
 	}
     button {
         padding: 6px;
@@ -124,20 +123,45 @@ body {
     .btn-pause:hover { background-color: #d4ac0d; }
     .btn-stop { min-width: 100px; background-color: #e74c3c; color: white; }
     .btn-stop:hover { background-color: #c0392b; }
-	.button-reward {
+	.tombol-refresh-reward {
+		font-size: 0.85rem;
 		color: white;
-		padding: 4px;
+		padding: 0px;
         border-radius: 2px;
 		background-color: #007bff;
     }
-	.button-reward:hover { background-color: #0056b3; }
-	.button-reward-m {
+	.tombol-refresh-reward:hover { background-color: #0056b3; }
+	.tombol-refresh-reward-m {
+		font-size: 0.85rem;
 		color: white;
-		padding: 4px;
+		padding: 0px;
         border-radius: 2px;
 		background-color: #dee2e6;
     }
-	.button-reward-m:hover { background-color: #6c757d; }
+	.tombol-widget {
+		position: absolute;
+		left: 50%;
+		transform: translateX(-50%);
+		z-index: 100;
+		font-size: 0.7rem;
+		color: white;
+		padding: 0px  5px;
+        border-radius: 4px;
+		background-color: #007bff;
+    }
+	.tombol-widget:hover { background-color: #0056b3; }
+	.tombol-widget-m {
+		position: absolute;
+		left: 50%;
+		transform: translateX(-50%);
+		z-index: 100;
+		font-size: 0.7rem;
+		color: grey;
+		padding: 0px 5px;
+        border-radius: 4px;
+		background-color: #dee2e6;
+    }
+	.tombol-widget-m:hover { color: white; background-color: #6c757d; }
     .con-working-time {
         margin-top: 5px;
         padding: 5px;
@@ -156,21 +180,42 @@ body {
         font-weight: bold;
         color: #34495e;
     }
-	.btn-refresh-crypto {
-        background-color: #007bff;
+	.kotak-widget-bar{
+		display: flex;
+		position: relative;
+		width:100%;
+		justify-content: center;
+		align-items: center;
+		gap : 3px;
+	}
+	.kotak-widget{
+		display:flex;
+		position: relative;
+		min-height: 220px;
+		min-width: 660px;
+		overflow: hidden;
+		justify-content: center;
+		align-items: center;
+	}
+	.tombol-refresh-widget {
+		position: absolute;
+		bottom: 6px;
+		left: 50%;
+		transform: translateX(-50%);
+		z-index: 100;
+        font-size: 0.7rem;
+		background-color: #007bff;
         color: white;
-		margin-top: 3px;
-        margin-bottom: 2px;
     }
-	.cooldown-bar-container {
+	.kotak-proses-loading {
         display: flex;
 		width: 100%;
         height: 4px;
+		border-radius: 2px;
         background-color: #e0e0e0;
-        margin: 6px 0 4px 0;
         overflow: hidden;
     }
-    .cooldown-bar {
+    .proses-loading {
         display: flex;
 		width: 100%;
         height: 100%;
@@ -187,16 +232,18 @@ body {
 			transform: translateY(0);
 		}
 	}
-	.coinmarketcap-currency-widget {
+	.coinmarketcap-currency-widget-block {
 		animation: munculHalus 1s ease-out forwards;
 	}
 	.label-reward{
 		font-size: 0.7rem;
 		font-weight: bold;
 	}
-	.cont-volume{
+	.kotak-volume{
 		width: 100%;
 		cursor: pointer;
+		justify-content: center;
+		align-items: center;
 	}
 	.slider-volume{
 		position: relative;
@@ -222,32 +269,20 @@ body {
 	.slider-volume::-webkit-slider-thumb {
 		-webkit-appearance: none;
 		appearance: none;
-		margin-top: -4px;
-		height: 12px;
-		width: 12px;
+		margin-top: -2px;
+		height: 8px;
+		width: 8px;
 		border-radius: 50%;
 		background: #007bff;
 		transition: transform 0.1s ease;
 	}
 	.slider-volume::-moz-range-thumb {
 		border: none;
-		height: 12px;
-		width: 12px;
+		height: 8px;
+		width: 8px;
 		border-radius: 50%;
 		background: #007bff;
 	}
-	.slider-labels {
-	transform: translateY(-14px);
-    display: flex;
-    justify-content: space-between;
-    padding-left: 30px;
-	padding-right: 34px;
-  }
-  .slider-labels span {
-    font-size: 8px;
-	font-weight: bold;
-    color: #007bff;
-  }
   .volume-indikator{
 	font-size: 1.3rem;
 	color: #7f8c8d;

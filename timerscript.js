@@ -1,22 +1,27 @@
-// <APP WINDOW>
-const windowWidth = 326;
-const windowHeight = 530;
-const posX = screen.width - windowWidth;
-const posY = screen.height - windowHeight;
-window.resizeTo(windowWidth, windowHeight);
-window.moveTo(posX, posY);
-// </APP WINDOW>
-/*	Fungsi diatas akan bekerja dengan cara klik kanan di desktop -> new -> shortcut, isi location itemnya:
-	"C:\Program Files\Google\Chrome\Application\chrome.exe" --app="file:///D:\timer.html"
-	Contoh jika file timer.html ada di drive D
-*/
+  window.addEventListener("load", () => {
+    const lebar = 1350;
+    const tinggi = 286;
+    const posisiX = screen.availWidth - lebar;
+    const posisiY = screen.availHeight - tinggi;
 
+    window.resizeTo(lebar, tinggi);
+    window.moveTo(0, posisiY);
+  });
+/*
+Fungsi diatas akan bekerja dengan cara klik kanan di desktop -> new -> shortcut, isi location itemnya
+Contoh jika file timer.html ada di filder D:\timer\
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --app="file:///D:\timer\timer.html"
+*/
+	
+  
 // Calling All Element
 const cryptoWidgetContainer = document.getElementById('crypto-widget-container');
-const btnRefreshCrypto = document.getElementById('btn-refresh-crypto');
+const btnRefreshCrypto = document.getElementById('tombol-refresh-widget');
+const btnPauseCrypto = document.getElementById('btn-pause-crypto');
+const barWidget = document.getElementById('widget-auto-bar');
 
-const btnReward = document.getElementById('btn-reward');
-const btnReward1 = document.getElementById('btn-reward1');
+const btnReward = document.getElementById('btn-mute-reward');
+const btnReward1 = document.getElementById('btn-refresh-reward');
 const rewardElement = document.getElementById('reward-charge');
 const barRewardElement = document.getElementById('reward-charge-bar');
 
@@ -58,7 +63,7 @@ function updateProgressLine(elementId, current, max, tipe = 'cooldown', alertThr
 }
 
 // <W I D G E T>
-function coreRefreshWidget() {
+/* function coreRefreshWidget() {
     if (!cryptoWidgetContainer)
         return;
 
@@ -92,19 +97,61 @@ function coreRefreshWidget() {
 
     cryptoWidgetContainer.appendChild(script);
     cryptoWidgetContainer.appendChild(newWidget);
+} */
+
+function coreRefreshWidget() {
+    if (!cryptoWidgetContainer) return;
+
+    // 1. Bersihkan wadah dan beri efek transparan saat memuat ulang
+    cryptoWidgetContainer.innerHTML = '';
+    cryptoWidgetContainer.style.opacity = '0.2';
+
+    // 2. Buat elemen DIV baru sesuai struktur coinPriceBlock
+    const newWidget = document.createElement('div');
+    newWidget.id = 'coinmarketcap-widget-coin-price-block';
+	newWidget.className = 'coinmarketcap-currency-widget-block';
+    newWidget.setAttribute('coins', '825,1,1027,36044,74,5805'); // 1=BTC, 1027=ETH, 825=USDT, 36044=NXPC
+    newWidget.setAttribute('currency', 'IDR');
+    newWidget.setAttribute('theme', 'light');
+    newWidget.setAttribute('transparent', 'true');
+    newWidget.setAttribute('show-symbol-logo', 'true');
+
+    cryptoWidgetContainer.appendChild(newWidget);
+
+    // 3. Jalankan inisialisasi widget
+    if (typeof window.__WIDGET_INIT === 'function') {
+        // Jika script sudah dimuat sebelumnya, langsung panggil ulang widgetnya
+        window.__WIDGET_INIT();
+        setTimeout(() => { cryptoWidgetContainer.style.opacity = '1'; }, 400);
+    } else {
+        // Jika baru pertama kali dimuat, unduh script eksternalnya sekali saja
+        const script = document.createElement('script');
+        script.type = 'text/javascript';
+        script.src = 'https://files.coinmarketcap.com/static/widget/coinPriceBlock.js';
+        script.onload = function() {
+            if (typeof window.__WIDGET_INIT === 'function') {
+                window.__WIDGET_INIT();
+            }
+            setTimeout(() => { cryptoWidgetContainer.style.opacity = '1'; }, 400);
+        };
+        document.head.appendChild(script);
+    }
 }
 
-const WIDGET_AUTO_DURATION = 30;
+const WIDGET_AUTO_DURATION = 240;
 let widgetAutoSeconds = WIDGET_AUTO_DURATION;
+let widgetAuto = true;
 
 function updateWidget() {
-    widgetAutoSeconds--;
-    updateProgressLine('widget-auto-bar', widgetAutoSeconds, WIDGET_AUTO_DURATION, 'cooldown');
+	if (widgetAuto) {
+		widgetAutoSeconds--;
+		updateProgressLine('widget-auto-bar', widgetAutoSeconds, WIDGET_AUTO_DURATION, 'cooldown');
 
-    if (widgetAutoSeconds <= 0) {
-        widgetAutoSeconds = WIDGET_AUTO_DURATION;
-        coreRefreshWidget();
-    }
+		if (widgetAutoSeconds <= -1) {
+			widgetAutoSeconds = WIDGET_AUTO_DURATION;
+			coreRefreshWidget();
+		}
+	}
 }
 
 function refreshCryptoWidget() {
@@ -131,7 +178,22 @@ function refreshCryptoWidget() {
     }
 }
 
+function pauseCryptoWidget(){
+	widgetAuto = !widgetAuto;
+	if (widgetAuto){
+		btnPauseCrypto.textContent = "Widget Auto Refresh";
+        btnPauseCrypto.className = "tombol-widget";
+        barWidget.style.backgroundColor = '#3498db';
+
+	} else {
+		btnPauseCrypto.textContent = "Widget Paused";
+        btnPauseCrypto.className = "tombol-widget-m";
+        barWidget.style.backgroundColor = '#6c757d';
+	}
+}
+
 btnRefreshCrypto.addEventListener('click', refreshCryptoWidget);
+btnPauseCrypto.addEventListener('click', pauseCryptoWidget);
 // </W I D G E T>
 
 // <T I M E R>
@@ -243,12 +305,56 @@ alarmElement.addEventListener('change', () => {
     ALARM_TRIGGER_SECONDS = Number(alarmElement.value);
     formatTimerDisplay();
 });
+
+btnToggle.addEventListener('click', () => {
+    getRewardCooldown();
+    SESSION_DURATION = Number(timerElement.value);
+    ALARM_TRIGGER_SECONDS = Number(alarmElement.value);
+    totalSeconds = SESSION_DURATION;
+
+    if (!isRunning) {
+        timerInterval = setInterval(updateTimer, 1000);
+        btnToggle.textContent = "Rehat Sek!";
+        btnToggle.className = "btn-pause";
+        countdownElement.style.color = "#2c3e50";
+        isRunning = true;
+        totalPlayTime = 0;
+    } else {
+        playTimeElement.textContent = formatHMS(totalPlayTime);
+        stopAlarm();
+        clearInterval(timerInterval);
+        totalSeconds = SESSION_DURATION;
+        btnToggle.textContent = "Kanjut Mang!";
+        btnToggle.className = "btn-play";
+        countdownElement.style.color = "#2c3e50";
+        isRunning = false;
+        formatTimerDisplay();
+    }
+});
+
+btnClearHistory.addEventListener('click', () => {
+    if (totalWorkingTime > 1) {
+        clearInterval(timerInterval);
+        totalSeconds = SESSION_DURATION;
+        totalWorkingTime = 0;
+        totalPlayTime = 0;
+        sessionCount = 0;
+        isRunning = false;
+        formatTimerDisplay();
+        workingTimeElement.textContent = formatHMS(0);
+        playTimeElement.textContent = formatHMS(0);
+        sessionElement.textContent = Rotasi;
+        btnToggle.textContent = "Kanjut Mang..!";
+        btnToggle.className = "btn-play";
+        countdownElement.style.color = "#2c3e50";
+    }
+});
 // </T I M E R>
 
 // <R E W A R D>
 const REWARD_CHARGE_DURATION = 1200;
 let rewardChargeSeconds = REWARD_CHARGE_DURATION;
-let muteReward = false;
+let muteReward = true;
 
 function playAlarmReward() {
     if (!sharedAudioCtx) {
@@ -284,60 +390,14 @@ function setRewardMuteState(isMuted) {
     muteReward = isMuted;
     if (isMuted) {
         btnReward.textContent = '🔇';
-        btnReward.className = "button-reward-m";
+        btnReward.className = "tombol-refresh-reward-m";
         barRewardElement.style.backgroundColor = '#6c757d';
     } else {
         btnReward.textContent = '🔊';
-        btnReward.className = "button-reward";
+        btnReward.className = "tombol-refresh-reward";
         barRewardElement.style.backgroundColor = '#3498db';
     }
 }
-
-btnToggle.addEventListener('click', () => {
-    getRewardCooldown();
-    SESSION_DURATION = Number(timerElement.value);
-    ALARM_TRIGGER_SECONDS = Number(alarmElement.value);
-    totalSeconds = SESSION_DURATION;
-
-    if (!isRunning) {
-        timerInterval = setInterval(updateTimer, 1000);
-        btnToggle.textContent = "Rehat Sek!";
-        btnToggle.className = "btn-pause";
-        countdownElement.style.color = "#2c3e50";
-        isRunning = true;
-        setRewardMuteState(true);
-        totalPlayTime = 0;
-    } else {
-        playTimeElement.textContent = formatHMS(totalPlayTime);
-        stopAlarm();
-        clearInterval(timerInterval);
-        totalSeconds = SESSION_DURATION;
-        btnToggle.textContent = "Kanjut Mang!";
-        btnToggle.className = "btn-play";
-        countdownElement.style.color = "#2c3e50";
-        isRunning = false;
-        setRewardMuteState(false);
-        formatTimerDisplay();
-    }
-});
-
-btnClearHistory.addEventListener('click', () => {
-    if (totalWorkingTime > 1) {
-        clearInterval(timerInterval);
-        totalSeconds = SESSION_DURATION;
-        totalWorkingTime = 0;
-        totalPlayTime = 0;
-        sessionCount = 0;
-        isRunning = false;
-        formatTimerDisplay();
-        workingTimeElement.textContent = formatHMS(0);
-        playTimeElement.textContent = formatHMS(0);
-        sessionElement.textContent = Rotasi;
-        btnToggle.textContent = "Kanjut Mang..!";
-        btnToggle.className = "btn-play";
-        countdownElement.style.color = "#2c3e50";
-    }
-});
 
 function updateReward() {
     rewardChargeSeconds--;
