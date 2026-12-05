@@ -15,10 +15,10 @@ Playtime
 
 <img width="281" height="103" alt="image" src="https://github.com/user-attachments/assets/603a3654-28ad-4c58-bfc3-ee63662ec4ed" />
 
-Waktu berjalan saat tombol Play (hijau) ditekan dan akan reset saat tombol Play(hijau) ditekan lagi setelah tombol Rehat(Kuning) ditekan
+Waktu "Playtime" reset dan mulai berjalan saat tombol Play ditekan.
 
 Workingtime
 
 <img width="281" height="104" alt="image" src="https://github.com/user-attachments/assets/9dbc0d33-646f-404f-af32-d8bb2a163c36" />
 
-Waktu berjalan saat tombol Play (hijau) ditekan, lalu berhenti/pause saat tombol Rehat(Kuning) ditekan dan akan reset saat tombol Reset (merah) ditekan
+Waktu "Workingtime" terus berjalan saat tombol Play ditekan, lalu berhenti/pause saat tombol Rehat(Kuning) ditekan dan akan reset saat tombol Reset (merah) ditekan.
